@@ -8,11 +8,16 @@ _ov=~/.local/share/overcast/terminal
 # Pending updates: re-counted in the background at most once an hour, and at once after
 # packages were installed (pacman's database is newer than the count; the old number is
 # dropped so the greeting says "checking…" instead of showing it).
+# checkupdates exits 0 = updates, 2 = none, 1 = failed (no network yet, pacman busy). A failed
+# check writes nothing, so the next terminal tries again; it used to be saved as "0" and the
+# greeting said "up to date" for an hour with 370+ updates waiting.
 _upd=~/.cache/overcast/updates
 [[ -f $_upd && /var/lib/pacman/local -nt $_upd ]] && rm -f $_upd
 if [[ ! -f $_upd || -n $(find $_upd -mmin +60 2>/dev/null) ]] && (( $+commands[checkupdates] )); then
   mkdir -p ${_upd:h}
-  ( n=$(checkupdates 2>/dev/null | wc -l) && print $n > $_upd.tmp && mv $_upd.tmp $_upd ) &!
+  ( out=$(checkupdates 2>/dev/null)
+    case $? in 0) n=$(print -r -- $out | wc -l) ;; 2) n=0 ;; *) exit ;; esac
+    print $n > $_upd.tmp && mv $_upd.tmp $_upd ) &!
 fi
 if [[ "$TERM_PROGRAM" != "vscode" && -z "$OVERCAST_QUICK" && -r $_ov/greeting.zsh ]]; then
   source $_ov/greeting.zsh && overcast_greeting
