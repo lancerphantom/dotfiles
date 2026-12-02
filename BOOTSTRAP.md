@@ -379,6 +379,18 @@ After editing one in `systemd/user/`, copy it again and run
 Without the Overcast units the icons stop following the wallpaper and the dock
 goes empty after the next Plasma update — both silently.
 
+**Ollama models live on `/home`**, because root is only 49 GB:
+`/var/lib/ollama` is a symlink to `/home/ollama`. The stock unit has
+`ProtectHome=yes`, which hides that path, so install the drop-in too or ollama
+fails at CHDIR:
+
+```bash
+sudo install -d -o ollama -g ollama /home/ollama
+sudo rm -rf /var/lib/ollama && sudo ln -s /home/ollama /var/lib/ollama   # fresh install only: empty dir
+sudo install -Dm644 -t /etc/systemd/system/ollama.service.d ~/dotfiles/etc/systemd/system/ollama.service.d/10-models-on-home.conf
+sudo systemctl daemon-reload && sudo systemctl enable --now ollama
+```
+
 `kde-material-you-colors` is retired (2026-10-26): no longer saved, restored
 or enabled.
 
