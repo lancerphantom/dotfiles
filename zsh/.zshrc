@@ -75,7 +75,7 @@ if (( $+commands[eza] )); then
   alias tree='eza --tree --icons=auto'
 fi
 (( $+commands[bat] )) && alias cat='bat --paging=never --style=plain'
-alias update='yay -Syu --noconfirm'
+alias update='sudo -v && yay -Syu --noconfirm --sudoloop'  # one password up front; sudoloop keeps it alive through long AUR builds
 alias zshconfig='nano ~/.zshrc'
 alias mood='~/.config/hypr/scripts/random-wall.sh'
 alias hyprlogout='hyprctl dispatch exit'
