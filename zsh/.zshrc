@@ -151,8 +151,8 @@ export EDITOR=nano
 export VISUAL=nano
 
 
-# RGB lighting — separate repo ~/projects/claudeCode/rgb-lights (aliases, flash hook, completion)
-[[ -r ~/projects/claudeCode/rgb-lights/shell/rgb.zsh ]] && source ~/projects/claudeCode/rgb-lights/shell/rgb.zsh
+# RGB lighting — separate repo ~/projects/claudeCode/rgb-lights/live (aliases, flash hook, completion)
+[[ -r ~/projects/claudeCode/rgb-lights/live/shell/rgb.zsh ]] && source ~/projects/claudeCode/rgb-lights/live/shell/rgb.zsh
 
 # ===== Zoxide (must stay last, or zoxide warns about its setup) =====
 eval "$(zoxide init --cmd cd zsh)"

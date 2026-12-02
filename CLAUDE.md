@@ -24,7 +24,7 @@ Read both before changing install order, drivers, boot or /etc config.
 - Overcast (~/projects/claudeCode/overcast/live: icon theme, dock widget, Nothing-Floating Plasma style) is pinned in overcast/overcast.conf and installed by overcast-restore.sh.
   kitty.conf, .zshrc and kdeglobals/kwinrc/kwinrulesrc/kcminputrc/ksplashrc/appletsrc reference Overcast component names.
   Renaming anything in Overcast means updating these. kde-restore.sh --no-overcast is the fallback for a machine without it.
-- rgb-lights (~/projects/claudeCode/rgb-lights: rgb*, ramfx, mousefx, ~/.config/rgb-fx, openrgb/rgb-* user units) is an optional module,
+- rgb-lights (~/projects/claudeCode/rgb-lights/live: rgb*, ramfx, mousefx, ~/.config/rgb-fx, openrgb/rgb-* user units) is an optional module,
   pinned in rgb/rgb.conf and set up by its own install.sh. .zshrc:149 sources its shell/rgb.zsh.
 - Never commit files owned by those repos. Stow with --no-folding (rgb-lights also links into ~/bin).
 
