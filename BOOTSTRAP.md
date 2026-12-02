@@ -178,9 +178,14 @@ chsh -s /usr/bin/zsh
 
 ```bash
 cd ~/dotfiles
-stow --simulate --no-folding zsh git kitty fastfetch scripts konsole   # dry run first, always
-stow --no-folding zsh git kitty fastfetch scripts konsole
+stow --simulate --no-folding zsh git kitty fastfetch scripts konsole pacman   # dry run first, always
+stow --no-folding zsh git kitty fastfetch scripts konsole pacman
 ```
+
+`pacman` holds `~/.config/pacman/makepkg.conf`: the system's `OPTIONS` with
+`!debug`, so AUR builds don't make `-debug` packages. It replaces the whole
+`OPTIONS` line, so after merging a `makepkg.conf.pacnew`, copy any new defaults
+into it.
 
 `--no-folding` makes stow link each file, never a whole directory. Without
 it, `~/bin` could become one symlink into this repo, and rgb-lights'

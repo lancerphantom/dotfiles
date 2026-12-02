@@ -11,7 +11,7 @@ Read both before changing install order, drivers, boot or /etc config.
 - KDE Plasma 6 on Wayland; zsh + Oh-My-Zsh; kitty; paru/yay
 
 ## How the repo is wired
-- Stow packages: zsh, git, kitty, fastfetch, scripts, konsole. These are symlinked, so editing them in the repo edits the live config.
+- Stow packages: zsh, git, kitty, fastfetch, scripts, konsole, pacman (user makepkg.conf). These are symlinked, so editing them in the repo edits the live config.
 - NOT stowed: kde, kde-configs, overcast, githooks, sddm, systemd, etc. These are copy-based or repo-only.
 - systemd/user/ holds user units, installed as copies (BOOTSTRAP step 13). Never stow or symlink a unit: `systemctl disable` deletes a unit file that is a symlink pointing outside the search path.
 - KDE configs are copies because KDE writes files atomically and breaks symlinks. kde/manifest.txt lists them.
