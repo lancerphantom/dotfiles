@@ -243,7 +243,7 @@ so they must exist first:
 What it does, in order (see the script header):
 
 1. checks the build dependencies (step 4);
-2. clones Overcast to `~/projects/claudeCode/kdeCons` at the commit pinned in
+2. clones Overcast to `~/projects/claudeCode/overcast/live` at the commit pinned in
    `overcast/overcast.conf` — the systemd units expect that path;
 3. installs the Nothing style from the checkout's vendored copy, unless it's
    already installed;
@@ -516,7 +516,7 @@ rebuilt.
   then.
 - `overcast-plasma-update.hook` (step 3) prints a reminder at the end of the
   pacman transaction.
-- By hand: `~/projects/claudeCode/kdeCons/overcast-tasks/build.sh && systemctl --user restart plasma-plasmashell`.
+- By hand: `~/projects/claudeCode/overcast/live/overcast-tasks/build.sh && systemctl --user restart plasma-plasmashell`.
   Never copy over the installed `.so` while plasmashell runs — `build.sh`
   swaps it atomically.
 - Check: `journalctl --user -u overcast-tasks-check.service -b`.
