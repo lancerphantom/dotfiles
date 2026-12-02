@@ -19,7 +19,7 @@ set -euo pipefail
 
 DOTFILES="${DOTFILES:-$HOME/dotfiles}"
 CONF_DIR="$DOTFILES/overcast"
-DEFAULT_UNIT_DIR='%h/projects/claudeCode/overcast/live'
+DEFAULT_UNIT_DIR='%h/projects/claudeCode/kdeCons/live'
 XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 UNITS=(overcast-refresh.path overcast-refresh.service overcast-tasks-check.service)

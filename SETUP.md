@@ -247,7 +247,7 @@ they mean your config has diverged from upstream defaults that have since moved.
 
 ## Overcast (icon theme, dock widget, Plasma style)
 
-Lives in its own project at `~/projects/claudeCode/overcast/live`, installed by
+Lives in its own project at `~/projects/claudeCode/kdeCons/live`, installed by
 `overcast-restore.sh` (BOOTSTRAP §9). Three facts that break things if
 forgotten:
 
