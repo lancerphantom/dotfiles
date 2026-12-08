@@ -364,7 +364,10 @@ when absent:
 
 ```bash
 systemctl enable paccache.timer                    # keeps root from filling up
-install -Dm644 -t ~/.config/systemd/user ~/dotfiles/systemd/user/*   # copies, not links
+install -Dm644 -t ~/.config/systemd/user $(find ~/dotfiles/systemd/user -maxdepth 1 -type f)   # copies, not links
+install -Dm644 -t ~/.config/systemd/user/app-org.kde.spectacle.service.d \
+    ~/dotfiles/systemd/user/app-org.kde.spectacle.service.d/*.conf   # Spectacle renders in software (GT 1030 runs out of VRAM)
+systemctl --user daemon-reload
 systemctl --user enable organize-downloads.timer
 # sddm-theme-cycle.service — enabled by sddm/install.sh (step 11)
 # overcast-refresh.path/.service, overcast-tasks-check.service — enabled by

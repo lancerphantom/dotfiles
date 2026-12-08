@@ -52,6 +52,10 @@
 #   starts /opt/antigravity/antigravity
 .local/share/applications/idle3.desktop
 #   Python IDLE: Arch's python package ships no launcher for it
+.local/share/applications/org.kde.spectacle.desktop
+#   copy of Spectacle's launcher with QT_QUICK_BACKEND=software on every Exec line, so a
+#   GPU out-of-memory error can't crash it. Pairs with systemd/user/app-org.kde.spectacle.service.d.
+#   Doesn't follow Spectacle updates: if a new action appears, recopy it from /usr/share/applications.
 
 # --- Deliberately NOT tracked ----------------------------------------------
 # .config/kwinoutputconfig.json   monitor layout; specific to these screens.

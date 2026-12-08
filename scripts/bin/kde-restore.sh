@@ -190,8 +190,10 @@ for rel in "${entries[@]}"; do
     [[ "$rel" == .local/share/applications/*.desktop && -f "$SRC/$rel" ]] || continue
     exec_line=$(ini_get "$SRC/$rel" "Desktop Entry" Exec)
     read -r -a argv <<< "${exec_line//\"/}"
-    prog="${argv[0]:-}"
-    if [[ "$prog" == bash || "$prog" == sh || "$prog" == env ]]; then prog="${argv[1]:-}"; fi
+    i=0
+    if [[ "${argv[0]:-}" == bash || "${argv[0]:-}" == sh || "${argv[0]:-}" == env ]]; then i=1; fi
+    while [[ "${argv[i]:-}" == *=* ]]; do i=$((i + 1)); done   # env VAR=value prog
+    prog="${argv[i]:-}"
     [[ -n "$prog" ]] || continue
     if [[ "$prog" == /* ]]; then
         [[ -e "$prog" ]] || warn "${rel##*/} starts $prog, which doesn't exist yet"
