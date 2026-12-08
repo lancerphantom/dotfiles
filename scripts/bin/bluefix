@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# blueres [MAC] — Bluetooth headphones say "connected" but play nothing? Run this.
+# bluefix [MAC] — Bluetooth headphones say "connected" but play nothing? Run this.
 # Checks each layer in order and repairs what it can without sudo or unpairing
 # (the pairing is shared with Windows, so this never runs `bluetoothctl remove`).
 #   1. bluetooth service + adapter powered       (needs sudo to fix: prints the command)
 #   2. Classic (BR/EDR) link — LE can't carry audio; reconnects via the A2DP profile
 #   3. audio profile — sets the card to a2dp-sink if it came up "off"
 #   4. default output — moves sound to the headphones
-# Default device: MAJOR IV. For another pair: blueres B0:38:E2:47:CA:C0 (soundcore Q20i)
+# Default device: MAJOR IV. For another pair: bluefix B0:38:E2:47:CA:C0 (soundcore Q20i)
 MAC="${1:-1C:6E:4C:91:3B:48}"
 ID="${MAC//:/_}"
 A2DP=0000110b-0000-1000-8000-00805f9b34fb
@@ -18,11 +18,11 @@ logs() { echo; echo "Recent Bluetooth log lines:"; journalctl -u bluetooth -n 8 
 
 info() { bluetoothctl info "$MAC" 2>/dev/null; }
 name=$(info | sed -n 's/^\s*Name: //p'); name="${name:-$MAC}"
-echo "blueres: $name"
+echo "bluefix: $name"
 
 # 1. service and adapter
 if ! systemctl is-active -q bluetooth; then
-  fail "bluetooth service is not running. Start it, then run blueres again:"
+  fail "bluetooth service is not running. Start it, then run bluefix again:"
   echo "    sudo systemctl start bluetooth"; exit 1
 fi
 ok "bluetooth service running"
@@ -45,7 +45,7 @@ else
   for _ in 1 2 3 4 5; do info | grep -q 'BREDR.Connected: yes' && break; sleep 1; done
   if info | grep -q 'BREDR.Connected: yes'; then ok "Classic link connected"
   else
-    fail "Classic link won't connect. Turn the headphones off and on (or free them from another device) and run blueres again."
+    fail "Classic link won't connect. Turn the headphones off and on (or free them from another device) and run bluefix again."
     logs; exit 1
   fi
 fi
