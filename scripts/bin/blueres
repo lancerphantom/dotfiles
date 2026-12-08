@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# blueres [MAC] — Bluetooth headphones say "connected" but play nothing? Run this.
+# Checks each layer in order and repairs what it can without sudo or unpairing
+# (the pairing is shared with Windows, so this never runs `bluetoothctl remove`).
+#   1. bluetooth service + adapter powered       (needs sudo to fix: prints the command)
+#   2. Classic (BR/EDR) link — LE can't carry audio; reconnects via the A2DP profile
+#   3. audio profile — sets the card to a2dp-sink if it came up "off"
+#   4. default output — moves sound to the headphones
+# Default device: MAJOR IV. For another pair: blueres B0:38:E2:47:CA:C0 (soundcore Q20i)
+MAC="${1:-1C:6E:4C:91:3B:48}"
+ID="${MAC//:/_}"
+A2DP=0000110b-0000-1000-8000-00805f9b34fb
+
+ok()   { printf '\e[32m✓\e[0m %s\n' "$*"; }
+fix()  { printf '\e[33m→\e[0m %s\n' "$*"; }
+fail() { printf '\e[31m✗\e[0m %s\n' "$*"; }
+logs() { echo; echo "Recent Bluetooth log lines:"; journalctl -u bluetooth -n 8 --no-pager -o cat | grep -v 'Endpoint'; }
+
+info() { bluetoothctl info "$MAC" 2>/dev/null; }
+name=$(info | sed -n 's/^\s*Name: //p'); name="${name:-$MAC}"
+echo "blueres: $name"
+
+# 1. service and adapter
+if ! systemctl is-active -q bluetooth; then
+  fail "bluetooth service is not running. Start it, then run blueres again:"
+  echo "    sudo systemctl start bluetooth"; exit 1
+fi
+ok "bluetooth service running"
+if ! bluetoothctl show | grep -q 'Powered: yes'; then
+  fix "adapter is off, powering on"; bluetoothctl power on >/dev/null; sleep 1
+fi
+bluetoothctl show | grep -q 'Powered: yes' && ok "adapter powered" || { fail "adapter won't power on (rfkill?)"; rfkill list bluetooth; exit 1; }
+if ! info | grep -q 'Paired: yes'; then
+  fail "$name is not paired with this PC. Not pairing automatically: it would break the shared Windows pairing."
+  exit 1
+fi
+
+# 2. Classic link
+if info | grep -q 'BREDR.Connected: yes'; then
+  ok "Classic (audio) link connected"
+else
+  info | grep -q 'LE.Connected: yes' && fix "connected over LE only (no audio there), switching to Classic" \
+                                     || fix "Classic link down, connecting"
+  timeout 25 bluetoothctl connect "$MAC" "$A2DP" >/dev/null 2>&1
+  for _ in 1 2 3 4 5; do info | grep -q 'BREDR.Connected: yes' && break; sleep 1; done
+  if info | grep -q 'BREDR.Connected: yes'; then ok "Classic link connected"
+  else
+    fail "Classic link won't connect. Turn the headphones off and on (or free them from another device) and run blueres again."
+    logs; exit 1
+  fi
+fi
+
+# 3. audio profile
+card="bluez_card.$ID"
+for _ in $(seq 10); do pactl list cards short | grep -q "$card" && break; sleep 1; done
+if ! pactl list cards short | grep -q "$card"; then
+  fail "no audio device for $name in PipeWire. Try: systemctl --user restart wireplumber"
+  logs; exit 1
+fi
+profile=$(pactl list cards | sed -n "/Name: $card/,/Active Profile/s/^\s*Active Profile: //p")
+if [[ $profile == a2dp-sink* ]]; then
+  ok "audio profile: $profile"
+else
+  fix "audio profile was '${profile:-unknown}', setting a2dp-sink"
+  pactl set-card-profile "$card" a2dp-sink && sleep 1
+fi
+
+# 4. default output
+sink=$(pactl list sinks short | awk -v id="$ID" '$2 ~ "^bluez_output\\." id {print $2; exit}')
+if [[ -z $sink ]]; then fail "profile set but no headphone output appeared"; logs; exit 1; fi
+if [[ $(pactl get-default-sink) == "$sink" ]]; then
+  ok "sound goes to $name"
+else
+  fix "default output was $(pactl get-default-sink), moving sound to $name"
+  pactl set-default-sink "$sink"
+fi
+vol=$(pactl get-sink-volume "$sink" | grep -o '[0-9]*%' | head -1)
+pactl get-sink-mute "$sink" | grep -q yes && { fix "headphones were muted, unmuting"; pactl set-sink-mute "$sink" 0; }
+ok "done. Volume $vol"
