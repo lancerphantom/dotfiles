@@ -71,10 +71,6 @@ wallpaperplugin=org.kde.image
 immutability=1
 plugin=org.kde.plasma.vault
 
-[Containments][146][Applets][147][Applets][149]
-immutability=1
-plugin=org.kde.kdeconnect
-
 [Containments][146][Applets][147][Applets][150]
 immutability=1
 plugin=org.kde.plasma.clipboard
@@ -91,10 +87,6 @@ plugin=org.kde.plasma.devicenotifier
 immutability=1
 plugin=org.kde.plasma.manage-inputmethod
 
-[Containments][146][Applets][147][Applets][155]
-immutability=1
-plugin=org.kde.plasma.dwellclicker
-
 [Containments][146][Applets][147][Applets][156]
 immutability=1
 plugin=org.kde.plasma.keyboardindicator
@@ -102,10 +94,6 @@ plugin=org.kde.plasma.keyboardindicator
 [Containments][146][Applets][147][Applets][157]
 immutability=1
 plugin=org.kde.plasma.keyboardlayout
-
-[Containments][146][Applets][147][Applets][158]
-immutability=1
-plugin=org.kde.kscreen
 
 [Containments][146][Applets][147][Applets][159]
 immutability=1
@@ -126,14 +114,6 @@ plugin=org.kde.plasma.volume
 [Containments][146][Applets][147][Applets][162][Configuration][General]
 migrated=true
 
-[Containments][146][Applets][147][Applets][165]
-immutability=1
-plugin=org.kde.plasma.battery
-
-[Containments][146][Applets][147][Applets][166]
-immutability=1
-plugin=org.kde.plasma.brightness
-
 [Containments][146][Applets][147][Applets][167]
 immutability=1
 plugin=org.kde.plasma.bluetooth
@@ -150,8 +130,8 @@ immutability=1
 plugin=org.kde.plasma.overcastnotifications
 
 [Containments][146][Applets][147][General]
-extraItems=org.kde.plasma.brightness,org.kde.plasma.vault,org.kde.plasma.overcastnotifications,org.kde.plasma.networkmanagement,org.kde.plasma.weather,org.kde.plasma.manage-inputmethod,org.kde.plasma.keyboardindicator,org.kde.plasma.bluetooth,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.printmanager,org.kde.kdeconnect,org.kde.plasma.cameraindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.battery,org.kde.kscreen,org.kde.plasma.volume,org.kde.plasma.mediacontroller,org.kde.plasma.dwellclicker,org.kde.kupapplet
-hiddenItems=org.kde.plasma.brightness,org.kde.plasma.vault,org.kde.plasma.overcastnotifications,org.kde.plasma.weather,org.kde.plasma.manage-inputmethod,org.kde.plasma.keyboardindicator,org.kde.plasma.bluetooth,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.printmanager,org.kde.kdeconnect,org.kde.plasma.cameraindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.battery,org.kde.kscreen,org.kde.plasma.mediacontroller,org.kde.plasma.dwellclicker,org.kde.kupapplet,Claude_status_icon_1,expressvpn,KAlarm,KRDP Server_krdpserver
+extraItems=org.kde.plasma.vault,org.kde.plasma.overcastnotifications,org.kde.plasma.networkmanagement,org.kde.plasma.weather,org.kde.plasma.manage-inputmethod,org.kde.plasma.keyboardindicator,org.kde.plasma.bluetooth,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.printmanager,org.kde.plasma.cameraindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.volume,org.kde.plasma.mediacontroller,org.kde.kupapplet
+hiddenItems=org.kde.plasma.vault,org.kde.plasma.overcastnotifications,org.kde.plasma.weather,org.kde.plasma.manage-inputmethod,org.kde.plasma.keyboardindicator,org.kde.plasma.bluetooth,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.printmanager,org.kde.plasma.cameraindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.mediacontroller,org.kde.kupapplet,Claude_status_icon_1,expressvpn,KAlarm,KRDP Server_krdpserver
 iconSpacing=2
 knownItems=org.kde.plasma.brightness,org.kde.plasma.vault,org.kde.plasma.overcastnotifications,org.kde.plasma.networkmanagement,org.kde.plasma.weather,org.kde.plasma.manage-inputmethod,org.kde.plasma.keyboardindicator,org.kde.plasma.bluetooth,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.printmanager,org.kde.kdeconnect,org.kde.plasma.cameraindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.battery,org.kde.kscreen,org.kde.plasma.volume,org.kde.plasma.mediacontroller,org.kde.plasma.dwellclicker,org.kde.kupapplet,org.kde.plasma.notifications
 scaleIconsToFit=false
