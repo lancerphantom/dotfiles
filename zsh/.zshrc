@@ -6,14 +6,27 @@
 # greeting is still there by hand: fastfetch -c ~/.local/share/overcast/terminal/fastfetch.jsonc
 _ov=~/.local/share/overcast/terminal
 # Pending updates: re-counted in the background at most once an hour, and at once after
-# packages were installed (pacman's database is newer than the count; the old number is
-# dropped so the greeting says "checking…" instead of showing it).
+# packages were installed or removed (pacman's database is newer than the count).
+# After such a change the count is redone before the greeting with `checkupdates --nosync`:
+# it reuses the package lists the last check downloaded, so it takes ~0.2 s with no network,
+# and the greeting shows a number instead of "checking…" (the full check that downloads
+# fresh lists takes ~2-20 s, and an open greeting never updates). The background check
+# still runs after it. --nosync fails after a reboot (its lists live in /tmp): then the old
+# number is dropped and the greeting says "checking…", as before.
 # checkupdates exits 0 = updates, 2 = none, 1 = failed (no network yet, pacman busy). A failed
 # check writes nothing, so the next terminal tries again; it used to be saved as "0" and the
 # greeting said "up to date" for an hour with 370+ updates waiting.
-_upd=~/.cache/overcast/updates
-[[ -f $_upd && /var/lib/pacman/local -nt $_upd ]] && rm -f $_upd
-if [[ ! -f $_upd || -n $(find $_upd -mmin +60 2>/dev/null) ]] && (( $+commands[checkupdates] )); then
+_upd=~/.cache/overcast/updates _upd_now=
+if [[ -f $_upd && /var/lib/pacman/local -nt $_upd ]]; then
+  rm -f $_upd; _upd_now=1
+  # Only with lists to read: without them --nosync finds nothing and says "none" (exit 2).
+  if (( $+commands[checkupdates] )) && [[ -n $(print -r -- ${TMPDIR:-/tmp}/checkup-db-$UID/sync/*.db(N)) ]]; then
+    _out=$(checkupdates --nosync 2>/dev/null)
+    case $? in 0) print $(print -r -- $_out | wc -l) > $_upd ;; 2) print 0 > $_upd ;; esac
+    unset _out
+  fi
+fi
+if [[ -n $_upd_now || ! -f $_upd || -n $(find $_upd -mmin +60 2>/dev/null) ]] && (( $+commands[checkupdates] )); then
   mkdir -p ${_upd:h}
   ( out=$(checkupdates 2>/dev/null)
     case $? in 0) n=$(print -r -- $out | wc -l) ;; 2) n=0 ;; *) exit ;; esac
