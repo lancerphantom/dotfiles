@@ -1,15 +1,16 @@
-UNIT FILE                      STATE   PRESET
-overcast-refresh.path          enabled enabled
-app-org.kde.krdpserver.service enabled disabled
-openrgb.service                enabled enabled
-overcast-refresh.service       enabled enabled
-overcast-tasks-check.service   enabled enabled
-pipewire-pulse.service         enabled enabled
-wireplumber.service            enabled enabled
-xdg-user-dirs.service          enabled enabled
-p11-kit-server.socket          enabled enabled
-pipewire-pulse.socket          enabled enabled
-pipewire.socket                enabled enabled
-organize-downloads.timer       enabled enabled
+UNIT FILE                    STATE   PRESET
+overcast-refresh.path        enabled enabled
+openrgb.service              enabled enabled
+overcast-refresh.service     enabled enabled
+overcast-tasks-check.service enabled enabled
+pipewire-pulse.service       enabled enabled
+rgb-events.service           enabled enabled
+rgb-wallpaper.service        enabled enabled
+wireplumber.service          enabled enabled
+xdg-user-dirs.service        enabled enabled
+p11-kit-server.socket        enabled enabled
+pipewire-pulse.socket        enabled enabled
+pipewire.socket              enabled enabled
+organize-downloads.timer     enabled enabled
 
-12 unit files listed.
+13 unit files listed.

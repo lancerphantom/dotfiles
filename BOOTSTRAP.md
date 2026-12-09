@@ -369,6 +369,7 @@ install -Dm644 -t ~/.config/systemd/user/app-org.kde.spectacle.service.d \
     ~/dotfiles/systemd/user/app-org.kde.spectacle.service.d/*.conf   # Spectacle renders in software (GT 1030 runs out of VRAM)
 systemctl --user daemon-reload
 systemctl --user enable organize-downloads.timer
+systemctl --user disable --now app-org.kde.krdpserver.service   # KRdp remote desktop, listens on 3389; not used
 # sddm-theme-cycle.service — enabled by sddm/install.sh (step 11)
 # overcast-refresh.path/.service, overcast-tasks-check.service — enabled by
 #   overcast-restore.sh (step 9)
