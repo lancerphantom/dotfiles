@@ -24,6 +24,15 @@
 #   The two [Session] groups stay at count=0 because nothing is saved; if they
 #   ever list apps, that's session data, not config: drop it before committing.
 
+# --- Autostart overrides (~/.config/autostart) -----------------------------
+# Only the files that switch something off. Installer-made entries
+# (expressvpn-client.desktop) are left to their installer.
+.config/autostart/kalarm.autostart.desktop
+#   Hidden=true: KAlarm doesn't start at login (overrides /etc/xdg/autostart)
+.config/autostart/org.kde.kdeconnect.daemon.desktop
+#   Hidden=true: KDE Connect daemon doesn't start (LocalSend is used instead).
+#   Drop this entry once kdeconnect is uninstalled: it then hides nothing.
+
 # --- Panels and desktop ----------------------------------------------------
 # These two describe one layout and share containment/applet IDs: always
 # save and restore them together. They depend on Overcast (icon theme,
