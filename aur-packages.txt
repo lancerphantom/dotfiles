@@ -8,12 +8,11 @@ bt-dualboot
 cbonsai
 claude-desktop
 clipman
+epic-games-launcher-bin
 google-chrome
 grub2-theme-preview
-hollywood
 icu66-bin
 jackett-bin
-kvantum-git
 kwin-x11
 lib32-nvidia-580xx-utils
 libcs50
@@ -30,11 +29,12 @@ paru
 pipes.sh
 python-pypdf2
 python-pywal
+r-quick-share-bin
 rustdesk-bin
 spotify
+ttf-barlow
 tty-clock
 visual-studio-code-bin
 waydroid-image
 wlogout
-wpgtk
 yay

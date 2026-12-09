@@ -9,6 +9,7 @@ aubio
 awww
 base
 base-devel
+bat
 bc
 bind
 bluez-utils
@@ -33,6 +34,7 @@ efitools
 egl-wayland2
 exfatprogs
 extra-cmake-modules
+eza
 fastfetch
 firefox
 flatpak
@@ -41,7 +43,6 @@ fuse2
 fuzzel
 fwupd
 fzf
-gedit
 git
 github-cli
 gparted
@@ -55,14 +56,16 @@ htop
 hwinfo
 imagemagick
 inotify-tools
+inter-font
+ipp-usb
 iw
 jp2a
 jq
 kalarm
 kate
+kdoctools
 kitty
 konsole
-kvantum-qt5
 kwalletmanager
 less
 lib32-gnutls
@@ -96,6 +99,7 @@ obsidian
 openbsd-netcat
 opencl-mesa
 os-prober
+otf-overpass
 oxygen-cursors
 pacman-contrib
 pandoc-cli
@@ -107,7 +111,9 @@ pipewire-alsa
 pipewire-jack
 pipewire-pulse
 plasma-meta
+plasma-wayland-protocols
 plasma-workspace
+plymouth
 pyenv
 python-lxml
 python-pillow
@@ -122,7 +128,6 @@ qt5-graphicaleffects
 qt5-quickcontrols
 qt5-quickcontrols2
 qt5-tools
-qt5ct
 reflector
 sane
 sane-airscan
@@ -133,6 +138,7 @@ slurp
 smartmontools
 snixembed
 speedtest-cli
+starship
 stow
 stress-ng
 sublime-text
@@ -146,6 +152,8 @@ texlive-fontsrecommended
 texlive-latexextra
 texlive-mathscience
 tk
+ttf-fira-sans
+ttf-ibm-plex
 ttf-jetbrains-mono-nerd
 usbutils
 vim
@@ -160,6 +168,7 @@ vulkan-validation-layers
 w3m
 waybar
 waydroid
+wayland-protocols
 wget
 wine-gecko
 wine-mono
