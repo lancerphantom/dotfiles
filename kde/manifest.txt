@@ -19,6 +19,10 @@
 .config/plasmanotifyrc
 .config/konsolerc
 .config/dolphinrc
+.config/ksmserverrc
+#   loginMode=emptySession: login starts clean, no reopened Brave/kitty windows.
+#   The two [Session] groups stay at count=0 because nothing is saved; if they
+#   ever list apps, that's session data, not config: drop it before committing.
 
 # --- Panels and desktop ----------------------------------------------------
 # These two describe one layout and share containment/applet IDs: always
