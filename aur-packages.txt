@@ -8,7 +8,6 @@ bt-dualboot
 cbonsai
 claude-desktop
 clipman
-gitkraken
 google-chrome
 grub2-theme-preview
 hollywood
