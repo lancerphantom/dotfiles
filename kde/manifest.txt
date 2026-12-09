@@ -29,9 +29,6 @@
 # (expressvpn-client.desktop) are left to their installer.
 .config/autostart/kalarm.autostart.desktop
 #   Hidden=true: KAlarm doesn't start at login (overrides /etc/xdg/autostart)
-.config/autostart/org.kde.kdeconnect.daemon.desktop
-#   Hidden=true: KDE Connect daemon doesn't start (LocalSend is used instead).
-#   Drop this entry once kdeconnect is uninstalled: it then hides nothing.
 
 # --- Panels and desktop ----------------------------------------------------
 # These two describe one layout and share containment/applet IDs: always

@@ -60,7 +60,6 @@ jp2a
 jq
 kalarm
 kate
-kdeconnect
 kitty
 konsole
 kvantum-qt5
