@@ -8,6 +8,10 @@ __pycache__/
 # Temporary files from overcast-restore.sh
 *.overcast-tmp
 
+# Written by Overcast's boot/install.sh (BOOTSTRAP step 12); the capture copies
+# all of /etc/pacman.d/hooks, but this one belongs to Overcast.
+etc/pacman.d/hooks/85-overcast-boot.hook
+
 # Credentials — never commit. gh writes its token to ~/.config/gh/hosts.yml
 # in plain text when no keyring is reachable. githooks/pre-commit also
 # blocks these (enable: git config core.hooksPath githooks).

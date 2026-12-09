@@ -321,33 +321,51 @@ expect to fix panels by hand (see "Open question" at the end).
 Snapshots (`baseline`, `pre-phase2`), not deployment targets. Nothing to
 restore from here — reference only.
 
-## 11. SDDM
+## 11. SDDM — Overcast login screen
+
+Needs step 9 (the Overcast checkout). Overcast's own script builds the theme
+into `/var/lib/overcast-login/theme` (a folder you own, so `refresh.py` can
+repaint it daily), links it as `/usr/share/sddm/themes/overcast` and sets
+`Current=overcast` in `/etc/sddm.conf.d/kde_settings.conf`:
 
 ```bash
-cd ~/dotfiles/sddm
-sudo ./install.sh
 sudo install -Dm644 -t /etc/sddm.conf.d ~/dotfiles/etc/sddm.conf.d/*.conf
+sudo install -Dm644 ~/dotfiles/sddm/sddm.conf /etc/sddm.conf   # DisplayServer=x11 only
+~/projects/claudeCode/kdeCons/live/login/install.sh            # asks for sudo itself
 ```
 
-Needs `sddm-astronaut-theme` installed first. **It is not in either package
-list** — install it from the AUR (`paru -S sddm-astronaut-theme`) or however
-it was installed originally. Writes to `/etc/`, hence sudo.
+The committed `kde_settings.conf` already says `Current=overcast`. Until
+`login/install.sh` has run, SDDM can't find that theme and falls back to its
+built-in one. Keep any `Current=` line out of `/etc/sddm.conf`: SDDM reads it
+after `sddm.conf.d/`, so it would override the Overcast theme.
 
-## 12. Plymouth
+**Fallback:** `login/install.sh --off` switches back to `sddm-astronaut-theme`.
+That theme isn't in either package list (`paru -S sddm-astronaut-theme`), and
+`sddm/install.sh` adds its randomizer (`sddm-theme-cycle.service`, run at
+shutdown). The service is still enabled on rdiolab; with Overcast current it
+only reshuffles the astronaut sub-theme nobody sees.
 
-`etc/plymouth/theme-cycle.conf` lists the themes to rotate (`circle_alt`,
-`colorful_sliced`, `glitch`), and `plymouth-theme-rotate-boot.service` /
-`plymouth-theme-rotate.service` run `/usr/local/bin/plymouth-theme-rotate`.
-**That script and the themes are not in this repo or the package lists**, so
-rotation can't be restored yet (see "Open gaps"). Copy the units only once the
-script exists:
+## 12. Plymouth — Overcast boot screen
+
+Needs step 11 first: the boot theme comes from `/var/lib/overcast-login/boot`.
+`plymouth` is in `packages.txt`, and step 5 already installed a
+`mkinitcpio.conf` with the `plymouth` hook. Overcast's script does the rest:
 
 ```bash
-sudo install -Dm644 ~/dotfiles/etc/plymouth/theme-cycle.conf /etc/plymouth/theme-cycle.conf
-sudo install -Dm644 -t /etc/systemd/system ~/dotfiles/etc/systemd/system/plymouth-theme-rotate*.service
-sudo install -Dm644 -t /etc/systemd/system/plymouth-quit.service.d ~/dotfiles/etc/systemd/system/plymouth-quit.service.d/override.conf
-sudo systemctl daemon-reload && sudo systemctl enable plymouth-theme-rotate-boot.service
+~/projects/claudeCode/kdeCons/live/boot/install.sh   # asks for sudo; rebuilds the boot image (~1 min)
 ```
+
+It copies the theme to `/usr/share/plymouth/themes/overcast`, sets
+`Theme=overcast` in `/etc/plymouth/plymouthd.conf`, installs
+`/etc/pacman.d/hooks/85-overcast-boot.hook` (re-copies the theme before each
+boot-image rebuild), adds `quiet splash` to `arch-lts.conf`, adds an
+`arch-lts-text.conf` boot entry without the splash, and disables the old
+`plymouth-theme-rotate-boot.service`. Those files belong to Overcast, so the
+hook is git-ignored here. `boot/install.sh --off` returns to a text boot.
+
+**Retired:** the Dec 2025 theme rotation (`etc/plymouth/theme-cycle.conf`,
+`plymouth-theme-rotate*.service`, `/usr/local/bin/plymouth-theme-rotate`).
+The repo copies are reference only; don't install them.
 
 ## 13. Services — nothing enables these for you
 
@@ -370,7 +388,7 @@ install -Dm644 -t ~/.config/systemd/user/app-org.kde.spectacle.service.d \
 systemctl --user daemon-reload
 systemctl --user enable organize-downloads.timer
 systemctl --user disable --now app-org.kde.krdpserver.service   # KRdp remote desktop, listens on 3389; not used
-# sddm-theme-cycle.service — enabled by sddm/install.sh (step 11)
+# sddm-theme-cycle.service — only with the astronaut fallback (sddm/install.sh, step 11)
 # overcast-refresh.path/.service, overcast-tasks-check.service — enabled by
 #   overcast-restore.sh (step 9)
 ```
@@ -544,8 +562,6 @@ Things to confirm rather than assume:
   Check whether it should hold anything, or drop it.
 - `.zshrc` may still carry Hyprland-era aliases (`mood`, `hyprlogout`) that do
   nothing under KDE.
-- `/usr/local/bin/plymouth-theme-rotate` and the three Plymouth themes aren't
-  captured anywhere (step 12).
 - `sddm-astronaut-theme`, `zoxide` and the Bibata cursor theme aren't in either package list. Some may have been
   installed another way; the shell needs zoxide.
 - Hyprland/HyDE-era packages are still listed (`waybar`, `wlogout`, `fuzzel`,
