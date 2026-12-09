@@ -4,6 +4,7 @@ bluetooth.service                  enabled disabled
 dbus-broker.service                enabled disabled
 expressvpn-service.service         enabled disabled
 getty@.service                     enabled enabled
+ipp-usb.service                    enabled disabled
 libvirtd.service                   enabled disabled
 lm_sensors.service                 enabled disabled
 NetworkManager-dispatcher.service  enabled disabled
@@ -13,7 +14,6 @@ nvidia-hibernate.service           enabled disabled
 nvidia-resume.service              enabled disabled
 nvidia-suspend.service             enabled disabled
 ollama.service                     enabled disabled
-plymouth-theme-rotate-boot.service enabled disabled
 sddm-theme-cycle.service           enabled disabled
 sddm.service                       enabled disabled
 systemd-resolved.service           enabled enabled
@@ -42,5 +42,6 @@ fstrim.timer                       enabled disabled
 paccache.timer                     enabled disabled
 sysstat-collect.timer              enabled disabled
 sysstat-summary.timer              enabled disabled
+wifi-watchdog.timer                enabled disabled
 
-43 unit files listed.
+44 unit files listed.

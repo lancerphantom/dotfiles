@@ -1,3 +1,4 @@
+/etc/bluetooth/main.conf.pacnew
 /etc/conf.d/wireless-regdom.pacnew
 /etc/locale.gen.pacnew
 /etc/mkinitcpio.conf.pacnew

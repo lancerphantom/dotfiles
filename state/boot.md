@@ -1,4 +1,4 @@
-# Boot state — captured 2026-10-26T10:22:53+05:30
+# Boot state — captured 2026-12-09T18:15:30+05:30
 
 REFERENCE ONLY. UUIDs belong to this disk. Read to understand the
 layout; do not paste into a fresh install.
@@ -58,20 +58,14 @@ Boot Loaders Listed in EFI Variables:
     Partition: /dev/disk/by-partuuid/3769304c-c250-4146-bec2-a645c3cd14f7
          File: └─/boot//EFI/SYSTEMD/SYSTEMD-BOOTX64.EFI
 
-        Title: UEFI OS
-           ID: 0x0002
-       Status: active, boot-order
-    Partition: /dev/disk/by-partuuid/3769304c-c250-4146-bec2-a645c3cd14f7
-         File: └─/boot//EFI/BOOT/BOOTX64.EFI
-
         Title: Windows Boot Manager
-           ID: 0x0004
+           ID: 0x0001
        Status: active, boot-order
     Partition: /dev/disk/by-partuuid/3769304c-c250-4146-bec2-a645c3cd14f7
          File: └─/boot//EFI/MICROSOFT/BOOT/BOOTMGFW.EFI
 
         Title: Windows Boot Manager
-           ID: 0x0005
+           ID: 0x0004
        Status: active, boot-order
     Partition: /dev/disk/by-partuuid/f083aec2-8e96-4cfc-b917-99f576ee2eff
          File: └─/boot//EFI/MICROSOFT/BOOT/BOOTMGFW.EFI
@@ -88,7 +82,7 @@ Default Boot Loader Entry:
        source: /boot//loader/entries/arch-lts.conf (on the EFI System Partition)
         linux: /boot//vmlinuz-linux-lts
        initrd: /boot//initramfs-linux-lts.img
-      options: root=UUID=6ff4c1e0-b71e-4dd7-8ce9-1ea36409f164 acpi_enforce_resources=lax
+      options: root=UUID=6ff4c1e0-b71e-4dd7-8ce9-1ea36409f164 acpi_enforce_resources=lax quiet splash loglevel=3 rd.udev.log_level=3
 ```
 
 ## boot entries
@@ -97,6 +91,14 @@ Default Boot Loader Entry:
         title: Arch Linux (LTS) (default) (selected)
            id: arch-lts.conf
        source: /boot//loader/entries/arch-lts.conf (on the EFI System Partition)
+        linux: /boot//vmlinuz-linux-lts
+       initrd: /boot//initramfs-linux-lts.img
+      options: root=UUID=6ff4c1e0-b71e-4dd7-8ce9-1ea36409f164 acpi_enforce_resources=lax quiet splash loglevel=3 rd.udev.log_level=3
+
+         type: Boot Loader Specification Type #1 (.conf)
+        title: Arch Linux (LTS, text boot)
+           id: arch-lts-text.conf
+       source: /boot//loader/entries/arch-lts-text.conf (on the EFI System Partition)
         linux: /boot//vmlinuz-linux-lts
        initrd: /boot//initramfs-linux-lts.img
       options: root=UUID=6ff4c1e0-b71e-4dd7-8ce9-1ea36409f164 acpi_enforce_resources=lax
@@ -125,6 +127,13 @@ console-mode 0
 title Arch Linux (LTS)
 linux /vmlinuz-linux-lts
 initrd /initramfs-linux-lts.img
+options root=UUID=6ff4c1e0-b71e-4dd7-8ce9-1ea36409f164 acpi_enforce_resources=lax quiet splash loglevel=3 rd.udev.log_level=3
+```
+### arch-lts-text.conf
+```
+title   Arch Linux (LTS, text boot)
+linux /vmlinuz-linux-lts
+initrd /initramfs-linux-lts.img
 options root=UUID=6ff4c1e0-b71e-4dd7-8ce9-1ea36409f164 acpi_enforce_resources=lax
 ```
 
@@ -148,35 +157,35 @@ sda
 └─sda3      ntfs                  F4EE1C05EE1BBEB4                                    
 sdb                                                                                   
 └─sdb1      ext4      1.0         c70b22b8-c90e-4f37-9cab-30b503f912af                
-zram0       swap      1     zram0 b2f96faa-2280-49a2-9d33-e436ee763fff                [SWAP]
+zram0       swap      1     zram0 07440509-a3a8-47d6-846e-afaea3b51213                [SWAP]
 nvme0n1                                                                               
-├─nvme0n1p1 vfat      FAT32       3341-F873                             688.6M    33% /boot
-├─nvme0n1p2 ext4      1.0         6ff4c1e0-b71e-4dd7-8ce9-1ea36409f164    9.7G    75% /
-└─nvme0n1p3 ext4      1.0         fe10fac0-c6cc-4d21-9711-8f8d020059aa  265.2G    65% /home
+├─nvme0n1p1 vfat      FAT32       3341-F873                             685.4M    33% /boot
+├─nvme0n1p2 ext4      1.0         6ff4c1e0-b71e-4dd7-8ce9-1ea36409f164     13G    68% /
+└─nvme0n1p3 ext4      1.0         fe10fac0-c6cc-4d21-9711-8f8d020059aa  242.6G    68% /home
 ```
 
 ## mounts
 ```
 TARGET  SOURCE         FSTYPE OPTIONS
 /       /dev/nvme0n1p2 ext4   rw,relatime
-├─/boot /dev/nvme0n1p1 vfat   rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
-└─/home /dev/nvme0n1p3 ext4   rw,relatime
+├─/home /dev/nvme0n1p3 ext4   rw,relatime
+└─/boot /dev/nvme0n1p1 vfat   rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
 ```
 
 ## disk usage
 ```
 Filesystem      Size  Used Avail Use% Mounted on
-/dev/nvme0n1p2   49G   37G  9.7G  80% /
-devtmpfs        7.6G     0  7.6G   0% /dev
-tmpfs           7.8G   36M  7.8G   1% /dev/shm
-efivarfs        128K   53K   71K  43% /sys/firmware/efi/efivars
-tmpfs           3.2G  1.9M  3.2G   1% /run
+/dev/nvme0n1p2   49G   34G   13G  73% /
+devtmpfs        4.0M     0  4.0M   0% /dev
+tmpfs           7.8G     0  7.8G   0% /dev/shm
+efivarfs        128K   47K   77K  38% /sys/firmware/efi/efivars
+tmpfs           3.2G  2.0M  3.2G   1% /run
 none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
 none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
-tmpfs           7.8G   24M  7.8G   1% /tmp
-/dev/nvme0n1p1 1022M  334M  689M  33% /boot
-/dev/nvme0n1p3  888G  578G  266G  69% /home
-tmpfs           1.6G  124K  1.6G   1% /run/user/1000
+tmpfs           7.8G   12M  7.8G   1% /tmp
+/dev/nvme0n1p1 1022M  337M  686M  33% /boot
+/dev/nvme0n1p3  888G  600G  243G  72% /home
+tmpfs           1.6G   96K  1.6G   1% /run/user/1000
 none            1.0M  4.0K 1020K   1% /run/credentials/libvirtd.service
 ```
 
@@ -204,16 +213,16 @@ UUID=fe10fac0-c6cc-4d21-9711-8f8d020059aa       /home           ext4            
 MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
 BINARIES=()
 FILES=()
-HOOKS=(base systemd autodetect microcode modconf kms keyboard keymap sd-vconsole block filesystems fsck)
+HOOKS=(base systemd plymouth autodetect microcode modconf kms keyboard keymap sd-vconsole block filesystems fsck)
 ```
 
 ## kernels
 ```
-linux-lts 6.18.57-2
+linux-lts 6.18.67-1
 ```
 
 ## dkms
 ```
-nvidia/580.178.04, 6.18.57-2-lts, x86_64: installed
-vboxhost/7.2.22_OSE, 6.18.57-2-lts, x86_64: installed
+nvidia/580.196.11, 6.18.67-1-lts, x86_64: installed
+vboxhost/7.2.22_OSE, 6.18.67-1-lts, x86_64: installed
 ```
