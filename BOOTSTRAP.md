@@ -387,6 +387,9 @@ install -Dm644 -t ~/.config/systemd/user/app-org.kde.spectacle.service.d \
     ~/dotfiles/systemd/user/app-org.kde.spectacle.service.d/*.conf   # Spectacle renders in software (GT 1030 runs out of VRAM)
 systemctl --user daemon-reload
 systemctl --user enable organize-downloads.timer
+sudo install -Dm755 -t /usr/local/bin ~/dotfiles/usr/local/bin/wifi-watchdog.sh
+sudo install -Dm644 -t /etc/systemd/system ~/dotfiles/etc/systemd/system/wifi-watchdog.{service,timer}
+sudo systemctl daemon-reload && sudo systemctl enable wifi-watchdog.timer   # restarts NetworkManager when Wi-Fi is down two checks (2 min apart) in a row
 systemctl --user disable --now app-org.kde.krdpserver.service   # KRdp remote desktop, listens on 3389; not used
 # sddm-theme-cycle.service — only with the astronaut fallback (sddm/install.sh, step 11)
 # overcast-refresh.path/.service, overcast-tasks-check.service — enabled by

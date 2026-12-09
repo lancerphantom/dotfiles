@@ -65,13 +65,14 @@ section becomes wrong.
 
 ## modprobe.d
 
-Five files here, all yours. `state/etc-unowned.txt` and `etc/modprobe.d/` have
+Six files here, all yours. `state/etc-unowned.txt` and `etc/modprobe.d/` have
 the current contents.
 
 | file | what it does |
 |---|---|
 | `nvidia-drm.conf` | DRM modesetting — load-bearing for Wayland |
-| `realtek-blacklist.conf` | blacklists a Realtek driver |
+| `rtw88-fix.conf` | `options rtw88_core disable_lps_deep=y`: no deep power-save on the Realtek USB wifi |
+| `btusb.conf` | `options btusb enable_autosuspend=n` |
 | `usb-autosuspend.conf` | `options usbcore autosuspend=-1` |
 | `cfg80211.conf` | wifi stack options |
 | `alsa-base.conf` | audio |

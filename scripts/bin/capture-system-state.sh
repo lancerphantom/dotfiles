@@ -208,6 +208,8 @@ ETC_FILES=(
     # network
     /etc/NetworkManager/conf.d
     /etc/iwd/main.conf
+    /etc/systemd/system/wifi-watchdog.service
+    /etc/systemd/system/wifi-watchdog.timer
 
     # virt
     /etc/libvirt/storage
@@ -239,6 +241,19 @@ for f in "${ETC_FILES[@]}"; do
 done
 
 sudo chown -R "$(id -u):$(id -g)" "$REPO/etc"
+
+# Root scripts the units above run. Copied to usr/local/bin/ in the repo.
+LOCAL_BIN_FILES=(
+    /usr/local/bin/wifi-watchdog.sh     # wifi-watchdog.service
+)
+echo "--> copying /usr/local/bin files"
+for f in "${LOCAL_BIN_FILES[@]}"; do
+    if [[ ! -e "$f" ]]; then echo "    skip (absent): $f"; continue; fi
+    if [[ "$f" =~ $SECRET_DENY ]]; then echo "    REFUSED (secret): $f"; continue; fi
+    mkdir -p "$REPO/usr/local/bin"
+    cp -a "$f" "$REPO/usr/local/bin/"
+    echo "    $f"
+done
 
 # Sweep anything that slipped in inside a copied directory.
 while IFS= read -r leaked; do
