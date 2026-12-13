@@ -158,6 +158,7 @@ export LC_ALL=en_US.UTF-8
 # Added by Antigravity CLI installer
 export PATH="/home/rdio/.local/bin:$PATH"
 alias bootwin='systemctl reboot --boot-loader-entry=auto-windows'
+alias deskfix='systemctl --user kill --signal=SIGKILL plasma-plasmashell.service; sleep 2; systemctl --user start plasma-plasmashell.service' # Blank desktop after a GPU fault: kill plasmashell (it can hang 40 s on a normal stop) and start a fresh one
 export PATH="$HOME/Android/Sdk/platform-tools:$PATH"
 
 export EDITOR=nano
