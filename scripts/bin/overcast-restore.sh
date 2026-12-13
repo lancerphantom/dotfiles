@@ -24,7 +24,9 @@
 #   5. plasma-workspace env script (QT_PLUGIN_PATH) so Plasma finds the widget
 #   6. systemd user units installed and enabled, plus the KWin drop-ins that
 #      select the Overcast lock screen (kscreenlockerrc comes from kde-restore.sh)
-#      and keep a stale rounded-corners build from loading after a KWin update
+#      and keep a stale rounded-corners build from loading after a KWin update;
+#      the plasmashell watchdog (restarts a shell left blank by an NVIDIA GPU
+#      fault) and the plasmashell drop-in that puts it back on the GPU at login
 #   7. folder (.directory), launcher (.desktop) and Places icons
 #   8. kbuildsycoca6
 set -euo pipefail
@@ -34,7 +36,8 @@ CONF_DIR="$DOTFILES/overcast"
 DEFAULT_UNIT_DIR='%h/projects/claudeCode/kdeCons/live'
 XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-UNITS=(overcast-refresh.path overcast-refresh.service overcast-tasks-check.service)
+UNITS=(overcast-refresh.path overcast-refresh.service overcast-tasks-check.service
+       overcast-plasmashell-watchdog.service)
 DEPS=(python python-pillow python-lxml librsvg cmake extra-cmake-modules git gcc make
       plasma-desktop plasma-workspace libplasma plasma-activities plasma-activities-stats libksysguard)
 
@@ -211,11 +214,13 @@ for u in "${UNITS[@]}"; do
     chmod 644 "$unit_dir/$u"
 done
 [[ "$unit_path" == "$DEFAULT_UNIT_DIR" ]] || note "unit paths rewritten to $unit_path"
-for dropin in "$OVERCAST_DIR"/systemd/plasma-kwin_wayland.service.d/*.conf; do
-    [[ -f "$dropin" ]] || continue
-    mkdir -p "$unit_dir/plasma-kwin_wayland.service.d"
-    sed "s|$DEFAULT_UNIT_DIR|$unit_path|g" "$dropin" > "$unit_dir/plasma-kwin_wayland.service.d/$(basename "$dropin")"
-    note "KWin drop-in $(basename "$dropin") installed (from the next login)"
+for svc in plasma-kwin_wayland plasma-plasmashell; do
+    for dropin in "$OVERCAST_DIR/systemd/$svc.service.d"/*.conf; do
+        [[ -f "$dropin" ]] || continue
+        mkdir -p "$unit_dir/$svc.service.d"
+        sed "s|$DEFAULT_UNIT_DIR|$unit_path|g" "$dropin" > "$unit_dir/$svc.service.d/$(basename "$dropin")"
+        note "$svc drop-in $(basename "$dropin") installed (from the next login)"
+    done
 done
 if systemctl --user daemon-reload 2> /dev/null; then
     systemctl --user enable "${UNITS[@]}"

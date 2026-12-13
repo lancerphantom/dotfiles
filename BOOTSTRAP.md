@@ -255,8 +255,11 @@ What it does, in order (see the script header):
    the Overcast Clock widget used by the restored desktop and panel — these two
    run with `--no-build` too;
 5. installs the `plasma-workspace/env` script from the checkout;
-6. installs and enables `overcast-refresh.path`, `overcast-refresh.service`
-   and `overcast-tasks-check.service`;
+6. installs and enables `overcast-refresh.path`, `overcast-refresh.service`,
+   `overcast-tasks-check.service` and `overcast-plasmashell-watchdog.service`
+   (restarts plasmashell when an NVIDIA GPU fault leaves the desktop blank),
+   plus the KWin drop-ins and the plasmashell drop-in `overcast-gpu.conf`
+   (puts plasmashell back on the GPU at every login);
 7. sets folder icons (`.directory`), launcher icons (`.desktop` `Icon=`) and
    the Places icon from `overcast/*.tsv`;
 8. runs `kbuildsycoca6`.
@@ -392,8 +395,8 @@ sudo install -Dm644 -t /etc/systemd/system ~/dotfiles/etc/systemd/system/wifi-wa
 sudo systemctl daemon-reload && sudo systemctl enable wifi-watchdog.timer   # restarts NetworkManager when Wi-Fi is down two checks (2 min apart) in a row
 systemctl --user disable --now app-org.kde.krdpserver.service   # KRdp remote desktop, listens on 3389; not used
 # sddm-theme-cycle.service — only with the astronaut fallback (sddm/install.sh, step 11)
-# overcast-refresh.path/.service, overcast-tasks-check.service — enabled by
-#   overcast-restore.sh (step 9)
+# overcast-refresh.path/.service, overcast-tasks-check.service,
+#   overcast-plasmashell-watchdog.service — enabled by overcast-restore.sh (step 9)
 ```
 
 User units are copied, never stowed or symlinked: `systemctl disable` deletes
