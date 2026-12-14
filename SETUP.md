@@ -193,18 +193,6 @@ Also enabled and easy to forget: `ollama`, `tailscaled`, `libvirtd`,
 
 Recorded so they don't get rediscovered as new.
 
-> **Recheck before acting on the next two.** The 2026-08-27 capture
-> (`state/services-system.txt`) shows neither `iwd.service` nor `snapd` as
-> enabled — only NetworkManager and wpa_supplicant. Either they were fixed
-> after this section was written, or the capture is stale. Re-run
-> `capture-system-state.sh` and update or delete these entries.
-
-**Wifi stack contention.** `iwd.service`, `wpa_supplicant.service` and
-`NetworkManager.service` are all enabled simultaneously. These contend for the
-same radio and it's a known source of flakiness. Pick one backend — the usual
-answer is NetworkManager with either iwd *or* wpa_supplicant as its backend,
-not both as standalone services.
-
 **HyDE-era leftovers.** From an earlier Hyprland setup, now dead weight on a
 systemd-boot machine:
 
@@ -212,9 +200,6 @@ systemd-boot machine:
   theme on a system that doesn't use GRUB
 - `/etc/pacman.conf.hyde.bkp`
 - `.zshrc` may still carry `mood`, `hyprlogout` and similar aliases
-
-**`snapd` is enabled** (`snapd.socket`, `snapd.apparmor.service`), but
-BOOTSTRAP.md lists it as stale and to be dropped. One of those is wrong.
 
 **Typo'd filename.** `/etc/plymouth/plymouthd.confe` — plymouth isn't reading
 that file. Whatever was configured in it isn't taking effect.
